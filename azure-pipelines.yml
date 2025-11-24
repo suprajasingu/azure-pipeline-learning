@@ -1,0 +1,24 @@
+trigger:
+- main
+
+pool:
+  name: supraja
+
+stages:
+- stage: Build
+  displayName: "Build Stage"
+  jobs:
+  - job: BuildJob
+    steps:
+    - script: echo "Build stage running"
+      displayName: "Print Build Message"
+
+- stage: Deploy
+  displayName: "Deploy Stage"
+  dependsOn: Build
+  jobs:
+  - job: DeployJob
+    steps:
+    - script: echo "Deploy stage running"
+      displayName: "Print Deploy Message"
+
